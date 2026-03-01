@@ -1,0 +1,118 @@
+{
+  "name": "claude-terminal-namer",
+  "displayName": "Claude Terminal Namer",
+  "description": "Auto-names Claude Code terminal tabs with meaningful context (project, branch, counter) instead of version numbers",
+  "version": "0.1.0",
+  "publisher": "lukedev",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/lukedev/claude-terminal-namer"
+  },
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "keywords": [
+    "claude",
+    "claude-code",
+    "terminal",
+    "rename",
+    "ai",
+    "anthropic",
+    "developer-tools"
+  ],
+  "icon": "icon.png",
+  "activationEvents": [
+    "onStartupFinished"
+  ],
+  "main": "./dist/extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "claudeTerminalNamer.renameActive",
+        "title": "Claude Terminal Namer: Rename Active Terminal"
+      },
+      {
+        "command": "claudeTerminalNamer.renameAll",
+        "title": "Claude Terminal Namer: Rename All Claude Terminals"
+      },
+      {
+        "command": "claudeTerminalNamer.openSettings",
+        "title": "Claude Terminal Namer: Open Settings"
+      },
+      {
+        "command": "claudeTerminalNamer.resetCounter",
+        "title": "Claude Terminal Namer: Reset Terminal Counter"
+      }
+    ],
+    "configuration": {
+      "title": "Claude Terminal Namer",
+      "properties": {
+        "claudeTerminalNamer.enabled": {
+          "type": "boolean",
+          "default": true,
+          "description": "Enable automatic renaming of Claude Code terminals"
+        },
+        "claudeTerminalNamer.template": {
+          "type": "string",
+          "default": "Claude: {project} ({branch}) #{n}",
+          "description": "Name template. Variables: {project}, {branch}, {n}, {folder}, {cwd}, {cwdFolder}, {original}"
+        },
+        "claudeTerminalNamer.detectionPattern": {
+          "type": "string",
+          "default": "",
+          "description": "Custom regex pattern to detect Claude Code terminals (in addition to built-in detection)"
+        },
+        "claudeTerminalNamer.autoConfigureTabTitle": {
+          "type": "boolean",
+          "default": true,
+          "description": "Auto-configure terminal.integrated.tabs.title to include ${sequence} for native OSC naming support"
+        },
+        "claudeTerminalNamer.renameMethod": {
+          "type": "string",
+          "enum": [
+            "command",
+            "osc",
+            "both"
+          ],
+          "default": "command",
+          "enumDescriptions": [
+            "Use VS Code renameWithArg command (recommended)",
+            "Use OSC escape sequences via sendText",
+            "Try command first, fall back to OSC"
+          ],
+          "description": "Method used to rename terminals"
+        },
+        "claudeTerminalNamer.debounceMs": {
+          "type": "number",
+          "default": 500,
+          "minimum": 0,
+          "maximum": 5000,
+          "description": "Delay in milliseconds before renaming a newly opened terminal (allows name to stabilize)"
+        }
+      }
+    }
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run build",
+    "build": "node esbuild.js --production",
+    "watch": "node esbuild.js --watch",
+    "lint": "tsc --noEmit",
+    "test": "node --experimental-vm-modules node_modules/.bin/jest",
+    "package": "vsce package",
+    "publish": "vsce publish"
+  },
+  "devDependencies": {
+    "@types/node": "^20.11.0",
+    "@types/vscode": "^1.85.0",
+    "@vscode/vsce": "^3.2.0",
+    "esbuild": "^0.24.0",
+    "typescript": "^5.7.0",
+    "@types/jest": "^29.5.0",
+    "jest": "^29.7.0",
+    "ts-jest": "^29.2.0"
+  }
+}
